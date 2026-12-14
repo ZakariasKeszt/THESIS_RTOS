@@ -1,0 +1,27 @@
+##### t6b_semlock  (2026-12-06 20:33)  firmware: build/mutex_nopi/rtos_sim.elf
+##### Renode parancsok: include syms; include tests/manual/t6b_semlock.resc
+20:33:06.4830 [INFO] Loaded monitor commands from: C:\Program Files\Renode\scripts/monitor.py
+Renode, version 1.16.1 (d66b0c2a-202602161036)
+
+(monitor) include @NOTES/manual_test/_syms_t6b_semlock.resc;  include @tests/manual/t6b_semlock.resc;  quit
+20:33:06.5064 [INFO] Including script(s): C:\stm32f7_rtos\NOTES\manual_test\_syms_t6b_semlock.resc
+20:33:06.5184 [INFO] System bus created.
+20:33:07.0221 [INFO] sysbus: Loading block of 2040 bytes length at 0x8000000.
+20:33:07.0289 [INFO] sysbus: Loading block of 4 bytes length at 0x80007F8.
+20:33:07.0289 [INFO] sysbus: Loading block of 3480 bytes length at 0x80007FC.
+20:33:07.1017 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+20:33:07.1096 [INFO] cpu: Setting initial values: PC = 0x80007AD, SP = 0x20050000.
+20:33:07.1109 [INFO] t6b: Machine started.
+20:33:07.2123 [INFO] t6b: Machine paused.
+m_count 100 ms-nal:
+0x0016D911
+20:33:07.2675 [INFO] t6b: Machine resumed.
+20:33:07.3670 [INFO] t6b: Machine paused.
+m_count 200 ms-nal (nagyobb kell), h_got (0), l_done (0):
+0x00303C6B
+0x00000000
+0x00000000
+H task allapota (1 = BLOCKED):
+0x00000001
+Renode is quitting
+20:33:07.3812 [INFO] t6b: Disposed.

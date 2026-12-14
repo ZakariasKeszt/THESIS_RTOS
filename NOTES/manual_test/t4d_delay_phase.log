@@ -1,0 +1,31 @@
+##### t4d_delay_phase  (2026-12-06 20:32)  firmware: build/delay_phase/rtos_sim.elf
+##### Renode parancsok: include syms; include tests/manual/t4d_delay_phase.resc
+20:32:58.5450 [INFO] Loaded monitor commands from: C:\Program Files\Renode\scripts/monitor.py
+Renode, version 1.16.1 (d66b0c2a-202602161036)
+
+(monitor) include @NOTES/manual_test/_syms_t4d_delay_phase.resc;  include @tests/manual/t4d_delay_phase.resc;  quit
+20:32:58.5667 [INFO] Including script(s): C:\stm32f7_rtos\NOTES\manual_test\_syms_t4d_delay_phase.resc
+20:32:58.5786 [INFO] System bus created.
+20:32:59.0881 [INFO] sysbus: Loading block of 1452 bytes length at 0x8000000.
+20:32:59.0947 [INFO] sysbus: Loading block of 4 bytes length at 0x80005AC.
+20:32:59.0947 [INFO] sysbus: Loading block of 1344 bytes length at 0x80005B0.
+20:32:59.1675 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+20:32:59.1746 [INFO] cpu: Setting initial values: PC = 0x8000561, SP = 0x20050000.
+20:32:59.1758 [INFO] t4d: Machine started.
+20:32:59.2857 [INFO] t4d: Machine paused.
+0,85 ms: called (0 kell: a task meg a tick-fazisra var):
+0x00000000
+20:32:59.3362 [INFO] t4d: Machine resumed.
+20:32:59.3402 [INFO] t4d: Machine paused.
+0,95 ms: called (1 kell: a task ~0,9 ms-nal meghivta a task_delay(10)-et):
+0x00000001
+20:32:59.3411 [INFO] t4d: Machine resumed.
+20:32:59.3435 [INFO] t4d: Machine paused.
+9,9 ms: woke (0 kell):
+0x00000000
+20:32:59.3440 [INFO] t4d: Machine resumed.
+20:32:59.3442 [INFO] t4d: Machine paused.
+10,1 ms: woke (1 kell; vagyis a 0,9 ms-os hivas utan ~9,1 ms-mal ebredt):
+0x00000001
+Renode is quitting
+20:32:59.3566 [INFO] t4d: Disposed.

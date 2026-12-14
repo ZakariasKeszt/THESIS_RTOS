@@ -1,0 +1,30 @@
+##### t3_prio  (2026-12-06 20:32)  firmware: build/prio/rtos_sim.elf
+##### Renode parancsok: include syms; include tests/manual/t3_prio.resc
+20:32:53.8712 [INFO] Loaded monitor commands from: C:\Program Files\Renode\scripts/monitor.py
+Renode, version 1.16.1 (d66b0c2a-202602161036)
+
+(monitor) include @NOTES/manual_test/_syms_t3_prio.resc;  include @tests/manual/t3_prio.resc;  quit
+20:32:53.8932 [INFO] Including script(s): C:\stm32f7_rtos\NOTES\manual_test\_syms_t3_prio.resc
+20:32:53.9053 [INFO] System bus created.
+20:32:54.4008 [INFO] sysbus: Loading block of 1488 bytes length at 0x8000000.
+20:32:54.4075 [INFO] sysbus: Loading block of 4 bytes length at 0x80005D0.
+20:32:54.4075 [INFO] sysbus: Loading block of 3448 bytes length at 0x80005D4.
+20:32:54.4785 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+20:32:54.4857 [INFO] cpu: Setting initial values: PC = 0x8000585, SP = 0x20050000.
+20:32:54.4871 [INFO] t3: Machine started.
+20:32:54.5161 [INFO] t3: Machine paused.
+h_count 5 ms-nal (1 kell):
+0x00000001
+20:32:54.5660 [INFO] t3: Machine resumed.
+20:32:54.6374 [INFO] t3: Machine paused.
+h_count 99,5 ms-nal (10 kell):
+0x0000000A
+20:32:54.6384 [INFO] t3: Machine resumed.
+20:32:54.6394 [INFO] t3: Machine paused.
+h_count 100,5 ms-nal (11 kell):
+0x0000000B
+s_count (>0) es t_count (0 kell):
+0x00197EB0
+0x00000000
+Renode is quitting
+20:32:54.6524 [INFO] t3: Disposed.

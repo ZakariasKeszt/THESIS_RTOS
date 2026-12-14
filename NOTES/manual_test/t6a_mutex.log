@@ -1,0 +1,26 @@
+##### t6a_mutex  (2026-12-06 20:33)  firmware: build/mutex/rtos_sim.elf
+##### Renode parancsok: include syms; include tests/manual/t6a_mutex.resc
+20:33:04.1586 [INFO] Loaded monitor commands from: C:\Program Files\Renode\scripts/monitor.py
+Renode, version 1.16.1 (d66b0c2a-202602161036)
+
+(monitor) include @NOTES/manual_test/_syms_t6a_mutex.resc;  include @tests/manual/t6a_mutex.resc;  quit
+20:33:04.1807 [INFO] Including script(s): C:\stm32f7_rtos\NOTES\manual_test\_syms_t6a_mutex.resc
+20:33:04.1927 [INFO] System bus created.
+20:33:04.6933 [INFO] sysbus: Loading block of 2116 bytes length at 0x8000000.
+20:33:04.7001 [INFO] sysbus: Loading block of 4 bytes length at 0x8000844.
+20:33:04.7002 [INFO] sysbus: Loading block of 3480 bytes length at 0x8000848.
+20:33:04.7721 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+20:33:04.7793 [INFO] cpu: Setting initial values: PC = 0x80007F9, SP = 0x20050000.
+20:33:04.7806 [INFO] t6a: Machine started.
+20:33:04.8820 [INFO] t6a: Machine paused.
+m_before, m_after (egyenlo kell), h_got (1), l_prio_seen (3), idegen unlock (-1):
+0x000289C7
+0x000289C7
+0x00000001
+0x00000003
+0xFFFFFFFF
+L (task 0) alapprioritasa es aktualis prioritasa unlock utan (1 es 1):
+0x01
+0x01
+Renode is quitting
+20:33:04.9458 [INFO] t6a: Disposed.

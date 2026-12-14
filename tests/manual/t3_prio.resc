@@ -1,0 +1,17 @@
+#T3 - Szigoru prioritas: H(3) 10 ms-onkent ebred, S(2) folyamatosan szamol, T(1) soha nem futhat.
+#Elvaras: h_count 5 ms-nal 1, 99,5 ms-nal 10, 100,5 ms-nal 11; t_count = 0.
+mach create "t3"
+machine LoadPlatformDescription @renode/stm32f756.repl
+sysbus LoadELF @build/prio/rtos_sim.elf
+emulation RunFor "0.005"
+echo "h_count 5 ms-nal (1 kell):"
+sysbus ReadDoubleWord $h_count
+emulation RunFor "0.0945"
+echo "h_count 99,5 ms-nal (10 kell):"
+sysbus ReadDoubleWord $h_count
+emulation RunFor "0.001"
+echo "h_count 100,5 ms-nal (11 kell):"
+sysbus ReadDoubleWord $h_count
+echo "s_count (>0) es t_count (0 kell):"
+sysbus ReadDoubleWord $s_count
+sysbus ReadDoubleWord $t_count

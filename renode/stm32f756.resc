@@ -1,0 +1,5 @@
+mach create "STM32F7_RTOS"
+machine LoadPlatformDescription @renode/stm32f756.repl
+showAnalyzer sysbus.usart3
+sysbus LoadELF @build/rtos_sim.elf
+machine StartGdbServer 3333

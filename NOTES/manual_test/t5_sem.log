@@ -1,0 +1,35 @@
+##### t5_sem  (2026-12-06 20:32)  firmware: build/sem/rtos_sim.elf
+##### Renode parancsok: include syms; include tests/manual/t5_sem.resc
+20:33:00.9060 [INFO] Loaded monitor commands from: C:\Program Files\Renode\scripts/monitor.py
+Renode, version 1.16.1 (d66b0c2a-202602161036)
+
+(monitor) include @NOTES/manual_test/_syms_t5_sem.resc;  include @tests/manual/t5_sem.resc;  quit
+20:33:00.9276 [INFO] Including script(s): C:\stm32f7_rtos\NOTES\manual_test\_syms_t5_sem.resc
+20:33:00.9396 [INFO] System bus created.
+20:33:01.4469 [INFO] sysbus: Loading block of 2248 bytes length at 0x8000000.
+20:33:01.4535 [INFO] sysbus: Loading block of 4 bytes length at 0x80008C8.
+20:33:01.4535 [INFO] sysbus: Loading block of 3520 bytes length at 0x80008CC.
+20:33:01.5245 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+20:33:01.5319 [INFO] cpu: Setting initial values: PC = 0x800087D, SP = 0x20050000.
+20:33:01.5331 [INFO] t5: Machine started.
+20:33:01.5615 [INFO] t5: Machine paused.
+try_wait(ures), give, give, give(tele), try_wait, try_wait, try_wait(ures)  [-1 0 0 -1 0 0 -1]:
+0xFFFFFFFF
+0x00000000
+0x00000000
+0xFFFFFFFF
+0x00000000
+0x00000000
+0xFFFFFFFF
+20:33:01.6124 [INFO] t5: Machine resumed.
+20:33:02.5864 [INFO] t5: Machine paused.
+given, a_ok, a_bad, b_ok, b_bad, c_ok, c_bad  [bad mind 0]:
+0x00000065
+0x00000065
+0x00000000
+0x00000065
+0x00000000
+0x00000064
+0x00000000
+Renode is quitting
+20:33:02.6069 [INFO] t5: Disposed.

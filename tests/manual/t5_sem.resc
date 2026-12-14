@@ -1,0 +1,23 @@
+#T5 - Szemafor. Indulas elott a visszateresi ertekek, utana 1 s alatt a felebredesek sorrendje.
+#Elvaras: -1 0 0 -1 0 0 -1 ; a magasabb prioritasu varakozo mar lefutott, az alacsonyabb meg nem (b_bad = 0).
+mach create "t5"
+machine LoadPlatformDescription @renode/stm32f756.repl
+sysbus LoadELF @build/sem/rtos_sim.elf
+emulation RunFor "0.001"
+echo "try_wait(ures), give, give, give(tele), try_wait, try_wait, try_wait(ures)  [-1 0 0 -1 0 0 -1]:"
+sysbus ReadDoubleWord $ret_try_empty
+sysbus ReadDoubleWord $ret_give1
+sysbus ReadDoubleWord $ret_give2
+sysbus ReadDoubleWord $ret_give_over
+sysbus ReadDoubleWord $ret_try1
+sysbus ReadDoubleWord $ret_try2
+sysbus ReadDoubleWord $ret_try3
+emulation RunFor "1.0"
+echo "given, a_ok, a_bad, b_ok, b_bad, c_ok, c_bad  [bad mind 0]:"
+sysbus ReadDoubleWord $given
+sysbus ReadDoubleWord $a_ok
+sysbus ReadDoubleWord $a_bad
+sysbus ReadDoubleWord $b_ok
+sysbus ReadDoubleWord $b_bad
+sysbus ReadDoubleWord $c_ok
+sysbus ReadDoubleWord $c_bad

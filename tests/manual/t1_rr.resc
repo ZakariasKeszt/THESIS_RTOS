@@ -1,0 +1,13 @@
+#T1 - Round-robin: 3 egyforma prioritasu, folyamatosan szamolo task, 1 s virtualis ido.
+#Elvaras: a harom szamlalo (rr_count[0..2]) kozel egyforma (elteres < 5 %).
+mach create "t1"
+machine LoadPlatformDescription @renode/stm32f756.repl
+sysbus LoadELF @build/rr/rtos_sim.elf
+echo "--- T1 start: 1 s futas ---"
+emulation RunFor "1.0"
+echo "rr_count[0]:"
+sysbus ReadDoubleWord $rr_count
+echo "rr_count[1]:"
+sysbus ReadDoubleWord $rr_count_1
+echo "rr_count[2]:"
+sysbus ReadDoubleWord $rr_count_2

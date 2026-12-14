@@ -1,0 +1,17 @@
+#T4d - A tick-fazis hatasa: a task a SysTick-periodus vegen (~0,9 ms) hivja a task_delay(10)-et.
+#A kovetkezo tick (1 ms) alig 0,1 ms-ra van, ezert a tenyleges alvas ~9,1 ms (nem 10!): a felebredes a 10 ms-os tickkor tortenik.
+mach create "t4d"
+machine LoadPlatformDescription @renode/stm32f756.repl
+sysbus LoadELF @build/delay_phase/rtos_sim.elf
+emulation RunFor "0.00085"
+echo "0,85 ms: called (0 kell: a task meg a tick-fazisra var):"
+sysbus ReadDoubleWord $called
+emulation RunFor "0.0001"
+echo "0,95 ms: called (1 kell: a task ~0,9 ms-nal meghivta a task_delay(10)-et):"
+sysbus ReadDoubleWord $called
+emulation RunFor "0.00895"
+echo "9,9 ms: woke (0 kell):"
+sysbus ReadDoubleWord $woke
+emulation RunFor "0.0002"
+echo "10,1 ms: woke (1 kell; vagyis a 0,9 ms-os hivas utan ~9,1 ms-mal ebredt):"
+sysbus ReadDoubleWord $woke

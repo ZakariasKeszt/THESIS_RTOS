@@ -1,0 +1,42 @@
+##### t7_queue  (2026-12-06 20:33)  firmware: build/queue/rtos_sim.elf
+##### Renode parancsok: include syms; include tests/manual/t7_queue.resc
+20:33:08.9120 [INFO] Loaded monitor commands from: C:\Program Files\Renode\scripts/monitor.py
+Renode, version 1.16.1 (d66b0c2a-202602161036)
+
+(monitor) include @NOTES/manual_test/_syms_t7_queue.resc;  include @tests/manual/t7_queue.resc;  quit
+20:33:08.9345 [INFO] Including script(s): C:\stm32f7_rtos\NOTES\manual_test\_syms_t7_queue.resc
+20:33:08.9478 [INFO] System bus created.
+20:33:09.4486 [INFO] sysbus: Loading block of 2740 bytes length at 0x8000000.
+20:33:09.4552 [INFO] sysbus: Loading block of 4 bytes length at 0x8000AB4.
+20:33:09.4552 [INFO] sysbus: Loading block of 4680 bytes length at 0x8000AB8.
+20:33:09.5283 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+20:33:09.5355 [INFO] cpu: Setting initial values: PC = 0x8000A69, SP = 0x20050000.
+20:33:09.5368 [INFO] t7: Machine started.
+20:33:09.5648 [INFO] t7: Machine paused.
+recv(ures), send, send, send(tele), recv, ertek, recv, ertek, recv(ures):
+0xFFFFFFFF
+0x00000000
+0x00000000
+0xFFFFFFFF
+0x00000000
+0x0000000B
+0x00000000
+0x00000016
+0xFFFFFFFF
+20:33:09.6172 [INFO] t7: Machine resumed.
+20:33:09.6188 [INFO] t7: Machine paused.
+5 ms: A fogado allapot (1), rx_a_count (0), B termelo allapot (1), sent_b (4):
+0x00000001
+0x00000000
+0x00000001
+0x00000004
+20:33:09.6200 [INFO] t7: Machine resumed.
+20:33:09.8362 [INFO] t7: Machine paused.
+245 ms: rx_a_count (20), rx_a_err (0), sent_b (8), rx_b_count (8), rx_b_err (0):
+0x00000014
+0x00000000
+0x00000008
+0x00000008
+0x00000000
+Renode is quitting
+20:33:09.8511 [INFO] t7: Disposed.

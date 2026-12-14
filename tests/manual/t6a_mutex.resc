@@ -1,0 +1,15 @@
+#T6a - Mutex + prioritasoroklodes. L(1) tartja a zarat, M(2) 10 ms-tol fut, H(3) 20 ms-nal kerne a zarat.
+#Elvaras: L prioritasa 3-ra emelkedik (l_prio_seen = 3), m_count a varakozas alatt nem no (m_before = m_after), h_got = 1.
+mach create "t6a"
+machine LoadPlatformDescription @renode/stm32f756.repl
+sysbus LoadELF @build/mutex/rtos_sim.elf
+emulation RunFor "0.1"
+echo "m_before, m_after (egyenlo kell), h_got (1), l_prio_seen (3), idegen unlock (-1):"
+sysbus ReadDoubleWord $m_before
+sysbus ReadDoubleWord $m_after
+sysbus ReadDoubleWord $h_got
+sysbus ReadDoubleWord $l_prio_seen
+sysbus ReadDoubleWord $ret_foreign_unlock
+echo "L (task 0) alapprioritasa es aktualis prioritasa unlock utan (1 es 1):"
+sysbus ReadByte $tcb0_baseprio
+sysbus ReadByte $tcb0_prio

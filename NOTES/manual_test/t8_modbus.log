@@ -1,0 +1,676 @@
+##### t8_modbus  (2026-12-06 20:33)  firmware: build/modbus/rtos_sim.elf
+##### Renode parancsok: include syms; include tests/manual/t8_modbus.resc
+20:33:11.3968 [INFO] Loaded monitor commands from: C:\Program Files\Renode\scripts/monitor.py
+Renode, version 1.16.1 (d66b0c2a-202602161036)
+
+(monitor) include @NOTES/manual_test/_syms_t8_modbus.resc;  include @tests/manual/t8_modbus.resc;  quit
+20:33:11.4185 [INFO] Including script(s): C:\stm32f7_rtos\NOTES\manual_test\_syms_t8_modbus.resc
+20:33:11.4312 [INFO] System bus created.
+20:33:11.9419 [INFO] sysbus: Loading block of 3932 bytes length at 0x8000000.
+20:33:11.9488 [INFO] sysbus: Loading block of 20 bytes length at 0x8000F5C.
+20:33:11.9488 [INFO] sysbus: Loading block of 5152 bytes length at 0x8000F70.
+20:33:12.0845 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+20:33:12.0923 [INFO] cpu: Setting initial values: PC = 0x8000F11, SP = 0x20050000.
+20:33:12.0938 [INFO] t8: Machine started.
+20:33:12.1239 [INFO] t8: Machine paused.
+=== firmware elindult (5 ms), a slave a 01-es cimen var ===
+
+--- M1: Read Holding Registers, reg 2..3 ---
+keres   : 01 03 00 02 00 02 65 CB
+elvart valasz: 01 03 04 12 34 AB CD 00 20
+20:33:12.1747 [INFO] t8: Machine resumed.
+20:33:12.1777 [INFO] t8: Machine paused.
+20:33:12.1791 [INFO] t8: Machine resumed.
+20:33:12.1793 [INFO] t8: Machine paused.
+20:33:12.1799 [INFO] t8: Machine resumed.
+20:33:12.1801 [INFO] t8: Machine paused.
+20:33:12.1808 [INFO] t8: Machine resumed.
+20:33:12.1809 [INFO] t8: Machine paused.
+20:33:12.1817 [INFO] t8: Machine resumed.
+20:33:12.1818 [INFO] t8: Machine paused.
+20:33:12.1823 [INFO] t8: Machine resumed.
+20:33:12.1824 [INFO] t8: Machine paused.
+20:33:12.1829 [INFO] t8: Machine resumed.
+20:33:12.1830 [INFO] t8: Machine paused.
+20:33:12.1835 [INFO] t8: Machine resumed.
+20:33:12.1836 [INFO] t8: Machine paused.
+20:33:12.1839 [INFO] t8: Machine resumed.
+20:33:12.1911 [INFO] t8: Machine paused.
+szamlalok: frames_ok, crc_errors, frames_ignored, exceptions_sent, responses_sent
+0x00000001
+0x00000000
+0x00000000
+0x00000000
+0x00000001
+
+--- M2a: Write Single Register, reg5 = 0x5A5A (a valasz a keres visszhangja) ---
+keres   : 01 06 00 05 5A 5A 23 50
+elvart valasz: 01 06 00 05 5A 5A 23 50
+20:33:12.2068 [INFO] t8: Machine resumed.
+20:33:12.2070 [INFO] t8: Machine paused.
+20:33:12.2081 [INFO] t8: Machine resumed.
+20:33:12.2083 [INFO] t8: Machine paused.
+20:33:12.2088 [INFO] t8: Machine resumed.
+20:33:12.2091 [INFO] t8: Machine paused.
+20:33:12.2174 [INFO] t8: Machine resumed.
+20:33:12.2176 [INFO] t8: Machine paused.
+20:33:12.2181 [INFO] t8: Machine resumed.
+20:33:12.2182 [INFO] t8: Machine paused.
+20:33:12.2187 [INFO] t8: Machine resumed.
+20:33:12.2189 [INFO] t8: Machine paused.
+20:33:12.2195 [INFO] t8: Machine resumed.
+20:33:12.2197 [INFO] t8: Machine paused.
+20:33:12.2201 [INFO] t8: Machine resumed.
+20:33:12.2203 [INFO] t8: Machine paused.
+20:33:12.2206 [INFO] t8: Machine resumed.
+20:33:12.2255 [INFO] t8: Machine paused.
+szamlalok: frames_ok, crc_errors, frames_ignored, exceptions_sent, responses_sent
+0x00000002
+0x00000000
+0x00000000
+0x00000000
+0x00000002
+
+--- M2b: visszaolvasas reg5 ---
+keres   : 01 03 00 05 00 01 94 0B
+elvart valasz: 01 03 02 5A 5A 02 DF
+20:33:12.2270 [INFO] t8: Machine resumed.
+20:33:12.2274 [INFO] t8: Machine paused.
+20:33:12.2279 [INFO] t8: Machine resumed.
+20:33:12.2280 [INFO] t8: Machine paused.
+20:33:12.2285 [INFO] t8: Machine resumed.
+20:33:12.2286 [INFO] t8: Machine paused.
+20:33:12.2290 [INFO] t8: Machine resumed.
+20:33:12.2292 [INFO] t8: Machine paused.
+20:33:12.2295 [INFO] t8: Machine resumed.
+20:33:12.2297 [INFO] t8: Machine paused.
+20:33:12.2301 [INFO] t8: Machine resumed.
+20:33:12.2302 [INFO] t8: Machine paused.
+20:33:12.2305 [INFO] t8: Machine resumed.
+20:33:12.2306 [INFO] t8: Machine paused.
+20:33:12.2310 [INFO] t8: Machine resumed.
+20:33:12.2311 [INFO] t8: Machine paused.
+20:33:12.2314 [INFO] t8: Machine resumed.
+20:33:12.2361 [INFO] t8: Machine paused.
+szamlalok: frames_ok, crc_errors, frames_ignored, exceptions_sent, responses_sent
+0x00000003
+0x00000000
+0x00000000
+0x00000000
+0x00000003
+
+--- M3: hibas CRC -> nema eldobas, nincs valasz ---
+keres   : 01 03 00 02 00 01 25 35
+elvart valasz: (nincs)
+20:33:12.2382 [INFO] t8: Machine resumed.
+20:33:12.2383 [INFO] t8: Machine paused.
+20:33:12.2387 [INFO] t8: Machine resumed.
+20:33:12.2388 [INFO] t8: Machine paused.
+20:33:12.2392 [INFO] t8: Machine resumed.
+20:33:12.2393 [INFO] t8: Machine paused.
+20:33:12.2398 [INFO] t8: Machine resumed.
+20:33:12.2399 [INFO] t8: Machine paused.
+20:33:12.2403 [INFO] t8: Machine resumed.
+20:33:12.2404 [INFO] t8: Machine paused.
+20:33:12.2408 [INFO] t8: Machine resumed.
+20:33:12.2409 [INFO] t8: Machine paused.
+20:33:12.2413 [INFO] t8: Machine resumed.
+20:33:12.2414 [INFO] t8: Machine paused.
+20:33:12.2418 [INFO] t8: Machine resumed.
+20:33:12.2419 [INFO] t8: Machine paused.
+20:33:12.2421 [INFO] t8: Machine resumed.
+20:33:12.2571 [INFO] t8: Machine paused.
+szamlalok: frames_ok, crc_errors, frames_ignored, exceptions_sent, responses_sent
+0x00000003
+0x00000001
+0x00000000
+0x00000000
+0x00000003
+
+--- M4: masik slave cime (7) -> figyelmen kivul hagyja ---
+keres   : 07 03 00 02 00 01 25 AC
+elvart valasz: (nincs)
+20:33:12.2591 [INFO] t8: Machine resumed.
+20:33:12.2592 [INFO] t8: Machine paused.
+20:33:12.2596 [INFO] t8: Machine resumed.
+20:33:12.2597 [INFO] t8: Machine paused.
+20:33:12.2600 [INFO] t8: Machine resumed.
+20:33:12.2604 [INFO] t8: Machine paused.
+20:33:12.2609 [INFO] t8: Machine resumed.
+20:33:12.2610 [INFO] t8: Machine paused.
+20:33:12.2614 [INFO] t8: Machine resumed.
+20:33:12.2614 [INFO] t8: Machine paused.
+20:33:12.2618 [INFO] t8: Machine resumed.
+20:33:12.2619 [INFO] t8: Machine paused.
+20:33:12.2623 [INFO] t8: Machine resumed.
+20:33:12.2624 [INFO] t8: Machine paused.
+20:33:12.2628 [INFO] t8: Machine resumed.
+20:33:12.2629 [INFO] t8: Machine paused.
+20:33:12.2631 [INFO] t8: Machine resumed.
+20:33:12.2780 [INFO] t8: Machine paused.
+szamlalok: frames_ok, crc_errors, frames_ignored, exceptions_sent, responses_sent
+0x00000003
+0x00000001
+0x00000001
+0x00000000
+0x00000003
+
+--- M5: ismeretlen funkciokod (0x2B) -> 1-es kivetel ---
+keres   : 01 2B 00 00 00 00 25 CC
+elvart valasz: 01 AB 01 9E F0
+20:33:12.2798 [INFO] t8: Machine resumed.
+20:33:12.2799 [INFO] t8: Machine paused.
+20:33:12.2803 [INFO] t8: Machine resumed.
+20:33:12.2804 [INFO] t8: Machine paused.
+20:33:12.2808 [INFO] t8: Machine resumed.
+20:33:12.2810 [INFO] t8: Machine paused.
+20:33:12.2814 [INFO] t8: Machine resumed.
+20:33:12.2815 [INFO] t8: Machine paused.
+20:33:12.2819 [INFO] t8: Machine resumed.
+20:33:12.2820 [INFO] t8: Machine paused.
+20:33:12.2823 [INFO] t8: Machine resumed.
+20:33:12.2824 [INFO] t8: Machine paused.
+20:33:12.2832 [INFO] t8: Machine resumed.
+20:33:12.2833 [INFO] t8: Machine paused.
+20:33:12.2836 [INFO] t8: Machine resumed.
+20:33:12.2837 [INFO] t8: Machine paused.
+20:33:12.2839 [INFO] t8: Machine resumed.
+20:33:12.2990 [INFO] t8: Machine paused.
+szamlalok: frames_ok, crc_errors, frames_ignored, exceptions_sent, responses_sent
+0x00000004
+0x00000001
+0x00000001
+0x00000001
+0x00000004
+
+--- M6: tartomanyon kivuli cim (reg 6..9) -> 2-es kivetel ---
+keres   : 01 03 00 06 00 04 A4 08
+elvart valasz: 01 83 02 C0 F1
+20:33:12.3012 [INFO] t8: Machine resumed.
+20:33:12.3013 [INFO] t8: Machine paused.
+20:33:12.3020 [INFO] t8: Machine resumed.
+20:33:12.3022 [INFO] t8: Machine paused.
+20:33:12.3026 [INFO] t8: Machine resumed.
+20:33:12.3027 [INFO] t8: Machine paused.
+20:33:12.3031 [INFO] t8: Machine resumed.
+20:33:12.3031 [INFO] t8: Machine paused.
+20:33:12.3035 [INFO] t8: Machine resumed.
+20:33:12.3036 [INFO] t8: Machine paused.
+20:33:12.3039 [INFO] t8: Machine resumed.
+20:33:12.3040 [INFO] t8: Machine paused.
+20:33:12.3043 [INFO] t8: Machine resumed.
+20:33:12.3044 [INFO] t8: Machine paused.
+20:33:12.3049 [INFO] t8: Machine resumed.
+20:33:12.3050 [INFO] t8: Machine paused.
+20:33:12.3054 [INFO] t8: Machine resumed.
+20:33:12.3204 [INFO] t8: Machine paused.
+szamlalok: frames_ok, crc_errors, frames_ignored, exceptions_sent, responses_sent
+0x00000005
+0x00000001
+0x00000001
+0x00000002
+0x00000005
+
+--- M7: 0 regiszter kerese -> 3-as kivetel ---
+keres   : 01 03 00 00 00 00 45 CA
+elvart valasz: 01 83 03 01 31
+20:33:12.3235 [INFO] t8: Machine resumed.
+20:33:12.3236 [INFO] t8: Machine paused.
+20:33:12.3239 [INFO] t8: Machine resumed.
+20:33:12.3240 [INFO] t8: Machine paused.
+20:33:12.3244 [INFO] t8: Machine resumed.
+20:33:12.3246 [INFO] t8: Machine paused.
+20:33:12.3249 [INFO] t8: Machine resumed.
+20:33:12.3250 [INFO] t8: Machine paused.
+20:33:12.3254 [INFO] t8: Machine resumed.
+20:33:12.3255 [INFO] t8: Machine paused.
+20:33:12.3259 [INFO] t8: Machine resumed.
+20:33:12.3260 [INFO] t8: Machine paused.
+20:33:12.3264 [INFO] t8: Machine resumed.
+20:33:12.3265 [INFO] t8: Machine paused.
+20:33:12.3269 [INFO] t8: Machine resumed.
+20:33:12.3270 [INFO] t8: Machine paused.
+20:33:12.3273 [INFO] t8: Machine resumed.
+20:33:12.3423 [INFO] t8: Machine paused.
+szamlalok: frames_ok, crc_errors, frames_ignored, exceptions_sent, responses_sent
+0x00000006
+0x00000001
+0x00000001
+0x00000003
+0x00000006
+
+--- M8a: reg0 (szenzor) olvasasa; a szenzor-task 100 ms-onkent noveli ---
+keres   : 01 03 00 00 00 01 84 0A
+elvart valasz: 01 03 02 00 xx CRC (xx ~ C9)
+20:33:12.3440 [INFO] t8: Machine resumed.
+20:33:12.3441 [INFO] t8: Machine paused.
+20:33:12.3445 [INFO] t8: Machine resumed.
+20:33:12.3446 [INFO] t8: Machine paused.
+20:33:12.3450 [INFO] t8: Machine resumed.
+20:33:12.3452 [INFO] t8: Machine paused.
+20:33:12.3455 [INFO] t8: Machine resumed.
+20:33:12.3456 [INFO] t8: Machine paused.
+20:33:12.3459 [INFO] t8: Machine resumed.
+20:33:12.3460 [INFO] t8: Machine paused.
+20:33:12.3463 [INFO] t8: Machine resumed.
+20:33:12.3465 [INFO] t8: Machine paused.
+20:33:12.3468 [INFO] t8: Machine resumed.
+20:33:12.3469 [INFO] t8: Machine paused.
+20:33:12.3473 [INFO] t8: Machine resumed.
+20:33:12.3474 [INFO] t8: Machine paused.
+20:33:12.3476 [INFO] t8: Machine resumed.
+20:33:12.3626 [INFO] t8: Machine paused.
+
+--- 310 ms varakozas, kozben a tobbi task fut ---
+20:33:12.3631 [INFO] t8: Machine resumed.
+20:33:12.6732 [INFO] t8: Machine paused.
+
+--- M8b: reg0 ujraolvasasa (3-4 mintaval nagyobb kell) ---
+keres   : 01 03 00 00 00 01 84 0A
+elvart valasz: 01 03 02 00 yy CRC (yy = xx + 3 vagy 4)
+20:33:12.6746 [INFO] t8: Machine resumed.
+20:33:12.6748 [INFO] t8: Machine paused.
+20:33:12.6752 [INFO] t8: Machine resumed.
+20:33:12.6754 [INFO] t8: Machine paused.
+20:33:12.6758 [INFO] t8: Machine resumed.
+20:33:12.6759 [INFO] t8: Machine paused.
+20:33:12.6763 [INFO] t8: Machine resumed.
+20:33:12.6764 [INFO] t8: Machine paused.
+20:33:12.6768 [INFO] t8: Machine resumed.
+20:33:12.6768 [INFO] t8: Machine paused.
+20:33:12.6772 [INFO] t8: Machine resumed.
+20:33:12.6773 [INFO] t8: Machine paused.
+20:33:12.6776 [INFO] t8: Machine resumed.
+20:33:12.6778 [INFO] t8: Machine paused.
+20:33:12.6781 [INFO] t8: Machine resumed.
+20:33:12.6783 [INFO] t8: Machine paused.
+20:33:12.6785 [INFO] t8: Machine resumed.
+20:33:12.6935 [INFO] t8: Machine paused.
+
+=== M9: 20 egymas utani keres (M1), keresenkent 30 ms ===
+20:33:12.6942 [INFO] t8: Machine resumed.
+20:33:12.6943 [INFO] t8: Machine paused.
+20:33:12.6947 [INFO] t8: Machine resumed.
+20:33:12.6948 [INFO] t8: Machine paused.
+20:33:12.6951 [INFO] t8: Machine resumed.
+20:33:12.6952 [INFO] t8: Machine paused.
+20:33:12.6957 [INFO] t8: Machine resumed.
+20:33:12.6958 [INFO] t8: Machine paused.
+20:33:12.6961 [INFO] t8: Machine resumed.
+20:33:12.6962 [INFO] t8: Machine paused.
+20:33:12.6966 [INFO] t8: Machine resumed.
+20:33:12.6967 [INFO] t8: Machine paused.
+20:33:12.6971 [INFO] t8: Machine resumed.
+20:33:12.6972 [INFO] t8: Machine paused.
+20:33:12.6977 [INFO] t8: Machine resumed.
+20:33:12.6978 [INFO] t8: Machine paused.
+20:33:12.6980 [INFO] t8: Machine resumed.
+20:33:12.7281 [INFO] t8: Machine paused.
+20:33:12.7286 [INFO] t8: Machine resumed.
+20:33:12.7287 [INFO] t8: Machine paused.
+20:33:12.7291 [INFO] t8: Machine resumed.
+20:33:12.7293 [INFO] t8: Machine paused.
+20:33:12.7297 [INFO] t8: Machine resumed.
+20:33:12.7298 [INFO] t8: Machine paused.
+20:33:12.7302 [INFO] t8: Machine resumed.
+20:33:12.7303 [INFO] t8: Machine paused.
+20:33:12.7307 [INFO] t8: Machine resumed.
+20:33:12.7308 [INFO] t8: Machine paused.
+20:33:12.7312 [INFO] t8: Machine resumed.
+20:33:12.7313 [INFO] t8: Machine paused.
+20:33:12.7317 [INFO] t8: Machine resumed.
+20:33:12.7318 [INFO] t8: Machine paused.
+20:33:12.7322 [INFO] t8: Machine resumed.
+20:33:12.7323 [INFO] t8: Machine paused.
+20:33:12.7325 [INFO] t8: Machine resumed.
+20:33:12.7625 [INFO] t8: Machine paused.
+20:33:12.7631 [INFO] t8: Machine resumed.
+20:33:12.7633 [INFO] t8: Machine paused.
+20:33:12.7636 [INFO] t8: Machine resumed.
+20:33:12.7637 [INFO] t8: Machine paused.
+20:33:12.7641 [INFO] t8: Machine resumed.
+20:33:12.7642 [INFO] t8: Machine paused.
+20:33:12.7646 [INFO] t8: Machine resumed.
+20:33:12.7647 [INFO] t8: Machine paused.
+20:33:12.7651 [INFO] t8: Machine resumed.
+20:33:12.7652 [INFO] t8: Machine paused.
+20:33:12.7655 [INFO] t8: Machine resumed.
+20:33:12.7656 [INFO] t8: Machine paused.
+20:33:12.7661 [INFO] t8: Machine resumed.
+20:33:12.7670 [INFO] t8: Machine paused.
+20:33:12.7674 [INFO] t8: Machine resumed.
+20:33:12.7675 [INFO] t8: Machine paused.
+20:33:12.7677 [INFO] t8: Machine resumed.
+20:33:12.7970 [INFO] t8: Machine paused.
+20:33:12.7977 [INFO] t8: Machine resumed.
+20:33:12.7978 [INFO] t8: Machine paused.
+20:33:12.7982 [INFO] t8: Machine resumed.
+20:33:12.7984 [INFO] t8: Machine paused.
+20:33:12.7987 [INFO] t8: Machine resumed.
+20:33:12.7988 [INFO] t8: Machine paused.
+20:33:12.7992 [INFO] t8: Machine resumed.
+20:33:12.7993 [INFO] t8: Machine paused.
+20:33:12.7997 [INFO] t8: Machine resumed.
+20:33:12.7998 [INFO] t8: Machine paused.
+20:33:12.8001 [INFO] t8: Machine resumed.
+20:33:12.8003 [INFO] t8: Machine paused.
+20:33:12.8006 [INFO] t8: Machine resumed.
+20:33:12.8007 [INFO] t8: Machine paused.
+20:33:12.8010 [INFO] t8: Machine resumed.
+20:33:12.8011 [INFO] t8: Machine paused.
+20:33:12.8015 [INFO] t8: Machine resumed.
+20:33:12.8315 [INFO] t8: Machine paused.
+20:33:12.8320 [INFO] t8: Machine resumed.
+20:33:12.8322 [INFO] t8: Machine paused.
+20:33:12.8325 [INFO] t8: Machine resumed.
+20:33:12.8326 [INFO] t8: Machine paused.
+20:33:12.8330 [INFO] t8: Machine resumed.
+20:33:12.8331 [INFO] t8: Machine paused.
+20:33:12.8335 [INFO] t8: Machine resumed.
+20:33:12.8336 [INFO] t8: Machine paused.
+20:33:12.8339 [INFO] t8: Machine resumed.
+20:33:12.8340 [INFO] t8: Machine paused.
+20:33:12.8344 [INFO] t8: Machine resumed.
+20:33:12.8345 [INFO] t8: Machine paused.
+20:33:12.8348 [INFO] t8: Machine resumed.
+20:33:12.8349 [INFO] t8: Machine paused.
+20:33:12.8353 [INFO] t8: Machine resumed.
+20:33:12.8355 [INFO] t8: Machine paused.
+20:33:12.8357 [INFO] t8: Machine resumed.
+20:33:12.8657 [INFO] t8: Machine paused.
+20:33:12.8663 [INFO] t8: Machine resumed.
+20:33:12.8663 [INFO] t8: Machine paused.
+20:33:12.8667 [INFO] t8: Machine resumed.
+20:33:12.8668 [INFO] t8: Machine paused.
+20:33:12.8672 [INFO] t8: Machine resumed.
+20:33:12.8673 [INFO] t8: Machine paused.
+20:33:12.8676 [INFO] t8: Machine resumed.
+20:33:12.8677 [INFO] t8: Machine paused.
+20:33:12.8682 [INFO] t8: Machine resumed.
+20:33:12.8683 [INFO] t8: Machine paused.
+20:33:12.8687 [INFO] t8: Machine resumed.
+20:33:12.8688 [INFO] t8: Machine paused.
+20:33:12.8714 [INFO] t8: Machine resumed.
+20:33:12.8715 [INFO] t8: Machine paused.
+20:33:12.8718 [INFO] t8: Machine resumed.
+20:33:12.8720 [INFO] t8: Machine paused.
+20:33:12.8722 [INFO] t8: Machine resumed.
+20:33:12.9022 [INFO] t8: Machine paused.
+20:33:12.9027 [INFO] t8: Machine resumed.
+20:33:12.9028 [INFO] t8: Machine paused.
+20:33:12.9032 [INFO] t8: Machine resumed.
+20:33:12.9033 [INFO] t8: Machine paused.
+20:33:12.9037 [INFO] t8: Machine resumed.
+20:33:12.9038 [INFO] t8: Machine paused.
+20:33:12.9041 [INFO] t8: Machine resumed.
+20:33:12.9043 [INFO] t8: Machine paused.
+20:33:12.9046 [INFO] t8: Machine resumed.
+20:33:12.9047 [INFO] t8: Machine paused.
+20:33:12.9051 [INFO] t8: Machine resumed.
+20:33:12.9053 [INFO] t8: Machine paused.
+20:33:12.9057 [INFO] t8: Machine resumed.
+20:33:12.9058 [INFO] t8: Machine paused.
+20:33:12.9062 [INFO] t8: Machine resumed.
+20:33:12.9063 [INFO] t8: Machine paused.
+20:33:12.9065 [INFO] t8: Machine resumed.
+20:33:12.9365 [INFO] t8: Machine paused.
+20:33:12.9371 [INFO] t8: Machine resumed.
+20:33:12.9372 [INFO] t8: Machine paused.
+20:33:12.9376 [INFO] t8: Machine resumed.
+20:33:12.9377 [INFO] t8: Machine paused.
+20:33:12.9381 [INFO] t8: Machine resumed.
+20:33:12.9382 [INFO] t8: Machine paused.
+20:33:12.9386 [INFO] t8: Machine resumed.
+20:33:12.9387 [INFO] t8: Machine paused.
+20:33:12.9392 [INFO] t8: Machine resumed.
+20:33:12.9393 [INFO] t8: Machine paused.
+20:33:12.9397 [INFO] t8: Machine resumed.
+20:33:12.9398 [INFO] t8: Machine paused.
+20:33:12.9402 [INFO] t8: Machine resumed.
+20:33:12.9403 [INFO] t8: Machine paused.
+20:33:12.9408 [INFO] t8: Machine resumed.
+20:33:12.9409 [INFO] t8: Machine paused.
+20:33:12.9411 [INFO] t8: Machine resumed.
+20:33:12.9711 [INFO] t8: Machine paused.
+20:33:12.9717 [INFO] t8: Machine resumed.
+20:33:12.9718 [INFO] t8: Machine paused.
+20:33:12.9722 [INFO] t8: Machine resumed.
+20:33:12.9723 [INFO] t8: Machine paused.
+20:33:12.9727 [INFO] t8: Machine resumed.
+20:33:12.9728 [INFO] t8: Machine paused.
+20:33:12.9733 [INFO] t8: Machine resumed.
+20:33:12.9734 [INFO] t8: Machine paused.
+20:33:12.9738 [INFO] t8: Machine resumed.
+20:33:12.9739 [INFO] t8: Machine paused.
+20:33:12.9742 [INFO] t8: Machine resumed.
+20:33:12.9743 [INFO] t8: Machine paused.
+20:33:12.9747 [INFO] t8: Machine resumed.
+20:33:12.9748 [INFO] t8: Machine paused.
+20:33:12.9751 [INFO] t8: Machine resumed.
+20:33:12.9752 [INFO] t8: Machine paused.
+20:33:12.9754 [INFO] t8: Machine resumed.
+20:33:13.0055 [INFO] t8: Machine paused.
+20:33:13.0061 [INFO] t8: Machine resumed.
+20:33:13.0062 [INFO] t8: Machine paused.
+20:33:13.0066 [INFO] t8: Machine resumed.
+20:33:13.0067 [INFO] t8: Machine paused.
+20:33:13.0071 [INFO] t8: Machine resumed.
+20:33:13.0072 [INFO] t8: Machine paused.
+20:33:13.0076 [INFO] t8: Machine resumed.
+20:33:13.0077 [INFO] t8: Machine paused.
+20:33:13.0081 [INFO] t8: Machine resumed.
+20:33:13.0083 [INFO] t8: Machine paused.
+20:33:13.0087 [INFO] t8: Machine resumed.
+20:33:13.0088 [INFO] t8: Machine paused.
+20:33:13.0091 [INFO] t8: Machine resumed.
+20:33:13.0092 [INFO] t8: Machine paused.
+20:33:13.0095 [INFO] t8: Machine resumed.
+20:33:13.0097 [INFO] t8: Machine paused.
+20:33:13.0099 [INFO] t8: Machine resumed.
+20:33:13.0399 [INFO] t8: Machine paused.
+20:33:13.0404 [INFO] t8: Machine resumed.
+20:33:13.0405 [INFO] t8: Machine paused.
+20:33:13.0409 [INFO] t8: Machine resumed.
+20:33:13.0410 [INFO] t8: Machine paused.
+20:33:13.0414 [INFO] t8: Machine resumed.
+20:33:13.0415 [INFO] t8: Machine paused.
+20:33:13.0418 [INFO] t8: Machine resumed.
+20:33:13.0420 [INFO] t8: Machine paused.
+20:33:13.0424 [INFO] t8: Machine resumed.
+20:33:13.0425 [INFO] t8: Machine paused.
+20:33:13.0431 [INFO] t8: Machine resumed.
+20:33:13.0432 [INFO] t8: Machine paused.
+20:33:13.0438 [INFO] t8: Machine resumed.
+20:33:13.0439 [INFO] t8: Machine paused.
+20:33:13.0444 [INFO] t8: Machine resumed.
+20:33:13.0446 [INFO] t8: Machine paused.
+20:33:13.0449 [INFO] t8: Machine resumed.
+20:33:13.0748 [INFO] t8: Machine paused.
+20:33:13.0754 [INFO] t8: Machine resumed.
+20:33:13.0755 [INFO] t8: Machine paused.
+20:33:13.0760 [INFO] t8: Machine resumed.
+20:33:13.0762 [INFO] t8: Machine paused.
+20:33:13.0767 [INFO] t8: Machine resumed.
+20:33:13.0768 [INFO] t8: Machine paused.
+20:33:13.0773 [INFO] t8: Machine resumed.
+20:33:13.0774 [INFO] t8: Machine paused.
+20:33:13.0780 [INFO] t8: Machine resumed.
+20:33:13.0781 [INFO] t8: Machine paused.
+20:33:13.0786 [INFO] t8: Machine resumed.
+20:33:13.0787 [INFO] t8: Machine paused.
+20:33:13.0791 [INFO] t8: Machine resumed.
+20:33:13.0793 [INFO] t8: Machine paused.
+20:33:13.0798 [INFO] t8: Machine resumed.
+20:33:13.0799 [INFO] t8: Machine paused.
+20:33:13.0802 [INFO] t8: Machine resumed.
+20:33:13.1102 [INFO] t8: Machine paused.
+20:33:13.1108 [INFO] t8: Machine resumed.
+20:33:13.1109 [INFO] t8: Machine paused.
+20:33:13.1113 [INFO] t8: Machine resumed.
+20:33:13.1115 [INFO] t8: Machine paused.
+20:33:13.1118 [INFO] t8: Machine resumed.
+20:33:13.1120 [INFO] t8: Machine paused.
+20:33:13.1123 [INFO] t8: Machine resumed.
+20:33:13.1125 [INFO] t8: Machine paused.
+20:33:13.1128 [INFO] t8: Machine resumed.
+20:33:13.1129 [INFO] t8: Machine paused.
+20:33:13.1133 [INFO] t8: Machine resumed.
+20:33:13.1134 [INFO] t8: Machine paused.
+20:33:13.1137 [INFO] t8: Machine resumed.
+20:33:13.1139 [INFO] t8: Machine paused.
+20:33:13.1142 [INFO] t8: Machine resumed.
+20:33:13.1144 [INFO] t8: Machine paused.
+20:33:13.1146 [INFO] t8: Machine resumed.
+20:33:13.1446 [INFO] t8: Machine paused.
+20:33:13.1450 [INFO] t8: Machine resumed.
+20:33:13.1451 [INFO] t8: Machine paused.
+20:33:13.1455 [INFO] t8: Machine resumed.
+20:33:13.1456 [INFO] t8: Machine paused.
+20:33:13.1460 [INFO] t8: Machine resumed.
+20:33:13.1461 [INFO] t8: Machine paused.
+20:33:13.1464 [INFO] t8: Machine resumed.
+20:33:13.1466 [INFO] t8: Machine paused.
+20:33:13.1469 [INFO] t8: Machine resumed.
+20:33:13.1470 [INFO] t8: Machine paused.
+20:33:13.1474 [INFO] t8: Machine resumed.
+20:33:13.1475 [INFO] t8: Machine paused.
+20:33:13.1479 [INFO] t8: Machine resumed.
+20:33:13.1480 [INFO] t8: Machine paused.
+20:33:13.1483 [INFO] t8: Machine resumed.
+20:33:13.1484 [INFO] t8: Machine paused.
+20:33:13.1487 [INFO] t8: Machine resumed.
+20:33:13.1787 [INFO] t8: Machine paused.
+20:33:13.1791 [INFO] t8: Machine resumed.
+20:33:13.1792 [INFO] t8: Machine paused.
+20:33:13.1795 [INFO] t8: Machine resumed.
+20:33:13.1797 [INFO] t8: Machine paused.
+20:33:13.1800 [INFO] t8: Machine resumed.
+20:33:13.1801 [INFO] t8: Machine paused.
+20:33:13.1805 [INFO] t8: Machine resumed.
+20:33:13.1806 [INFO] t8: Machine paused.
+20:33:13.1810 [INFO] t8: Machine resumed.
+20:33:13.1811 [INFO] t8: Machine paused.
+20:33:13.1815 [INFO] t8: Machine resumed.
+20:33:13.1816 [INFO] t8: Machine paused.
+20:33:13.1820 [INFO] t8: Machine resumed.
+20:33:13.1821 [INFO] t8: Machine paused.
+20:33:13.1824 [INFO] t8: Machine resumed.
+20:33:13.1826 [INFO] t8: Machine paused.
+20:33:13.1828 [INFO] t8: Machine resumed.
+20:33:13.2128 [INFO] t8: Machine paused.
+20:33:13.2132 [INFO] t8: Machine resumed.
+20:33:13.2134 [INFO] t8: Machine paused.
+20:33:13.2139 [INFO] t8: Machine resumed.
+20:33:13.2140 [INFO] t8: Machine paused.
+20:33:13.2145 [INFO] t8: Machine resumed.
+20:33:13.2146 [INFO] t8: Machine paused.
+20:33:13.2151 [INFO] t8: Machine resumed.
+20:33:13.2152 [INFO] t8: Machine paused.
+20:33:13.2157 [INFO] t8: Machine resumed.
+20:33:13.2158 [INFO] t8: Machine paused.
+20:33:13.2163 [INFO] t8: Machine resumed.
+20:33:13.2164 [INFO] t8: Machine paused.
+20:33:13.2169 [INFO] t8: Machine resumed.
+20:33:13.2170 [INFO] t8: Machine paused.
+20:33:13.2174 [INFO] t8: Machine resumed.
+20:33:13.2175 [INFO] t8: Machine paused.
+20:33:13.2178 [INFO] t8: Machine resumed.
+20:33:13.2478 [INFO] t8: Machine paused.
+20:33:13.2485 [INFO] t8: Machine resumed.
+20:33:13.2486 [INFO] t8: Machine paused.
+20:33:13.2490 [INFO] t8: Machine resumed.
+20:33:13.2492 [INFO] t8: Machine paused.
+20:33:13.2496 [INFO] t8: Machine resumed.
+20:33:13.2497 [INFO] t8: Machine paused.
+20:33:13.2501 [INFO] t8: Machine resumed.
+20:33:13.2502 [INFO] t8: Machine paused.
+20:33:13.2506 [INFO] t8: Machine resumed.
+20:33:13.2507 [INFO] t8: Machine paused.
+20:33:13.2511 [INFO] t8: Machine resumed.
+20:33:13.2512 [INFO] t8: Machine paused.
+20:33:13.2515 [INFO] t8: Machine resumed.
+20:33:13.2517 [INFO] t8: Machine paused.
+20:33:13.2521 [INFO] t8: Machine resumed.
+20:33:13.2522 [INFO] t8: Machine paused.
+20:33:13.2525 [INFO] t8: Machine resumed.
+20:33:13.2826 [INFO] t8: Machine paused.
+20:33:13.2831 [INFO] t8: Machine resumed.
+20:33:13.2832 [INFO] t8: Machine paused.
+20:33:13.2836 [INFO] t8: Machine resumed.
+20:33:13.2837 [INFO] t8: Machine paused.
+20:33:13.2841 [INFO] t8: Machine resumed.
+20:33:13.2842 [INFO] t8: Machine paused.
+20:33:13.2846 [INFO] t8: Machine resumed.
+20:33:13.2847 [INFO] t8: Machine paused.
+20:33:13.2851 [INFO] t8: Machine resumed.
+20:33:13.2852 [INFO] t8: Machine paused.
+20:33:13.2855 [INFO] t8: Machine resumed.
+20:33:13.2856 [INFO] t8: Machine paused.
+20:33:13.2860 [INFO] t8: Machine resumed.
+20:33:13.2861 [INFO] t8: Machine paused.
+20:33:13.2865 [INFO] t8: Machine resumed.
+20:33:13.2866 [INFO] t8: Machine paused.
+20:33:13.2868 [INFO] t8: Machine resumed.
+20:33:13.3168 [INFO] t8: Machine paused.
+20:33:13.3172 [INFO] t8: Machine resumed.
+20:33:13.3173 [INFO] t8: Machine paused.
+20:33:13.3177 [INFO] t8: Machine resumed.
+20:33:13.3178 [INFO] t8: Machine paused.
+20:33:13.3182 [INFO] t8: Machine resumed.
+20:33:13.3183 [INFO] t8: Machine paused.
+20:33:13.3186 [INFO] t8: Machine resumed.
+20:33:13.3188 [INFO] t8: Machine paused.
+20:33:13.3192 [INFO] t8: Machine resumed.
+20:33:13.3193 [INFO] t8: Machine paused.
+20:33:13.3196 [INFO] t8: Machine resumed.
+20:33:13.3198 [INFO] t8: Machine paused.
+20:33:13.3201 [INFO] t8: Machine resumed.
+20:33:13.3202 [INFO] t8: Machine paused.
+20:33:13.3206 [INFO] t8: Machine resumed.
+20:33:13.3207 [INFO] t8: Machine paused.
+20:33:13.3209 [INFO] t8: Machine resumed.
+20:33:13.3510 [INFO] t8: Machine paused.
+20:33:13.3513 [INFO] t8: Machine resumed.
+20:33:13.3515 [INFO] t8: Machine paused.
+20:33:13.3518 [INFO] t8: Machine resumed.
+20:33:13.3519 [INFO] t8: Machine paused.
+20:33:13.3523 [INFO] t8: Machine resumed.
+20:33:13.3524 [INFO] t8: Machine paused.
+20:33:13.3528 [INFO] t8: Machine resumed.
+20:33:13.3529 [INFO] t8: Machine paused.
+20:33:13.3533 [INFO] t8: Machine resumed.
+20:33:13.3534 [INFO] t8: Machine paused.
+20:33:13.3538 [INFO] t8: Machine resumed.
+20:33:13.3539 [INFO] t8: Machine paused.
+20:33:13.3543 [INFO] t8: Machine resumed.
+20:33:13.3544 [INFO] t8: Machine paused.
+20:33:13.3548 [INFO] t8: Machine resumed.
+20:33:13.3549 [INFO] t8: Machine paused.
+20:33:13.3552 [INFO] t8: Machine resumed.
+20:33:13.3851 [INFO] t8: Machine paused.
+M9 utan: responses_sent (8 + 20 = 28 kell), rx_overflow (0 kell):
+0x0000001C
+0x00000000
+
+=== M10: a tobbi task is el (kb. 1 s utan): sensor_count, heartbeat_counter ===
+0x0000000B
+0x00000003
+Renode is quitting
+20:33:13.4011 [INFO] t8: Disposed.
+
+##### A firmware altal a UART-on kikuldott bajtok sorban (hex):
+ 01 03 04 12 34 ab cd 00 20 01 06 00 05 5a 5a 23
+ 50 01 03 02 5a 5a 02 df 01 ab 01 9e f0 01 83 02
+ c0 f1 01 83 03 01 31 01 03 02 00 ca 38 13 01 03
+ 02 00 cd 79 d1 01 03 04 12 34 ab cd 00 20 01 03
+ 04 12 34 ab cd 00 20 01 03 04 12 34 ab cd 00 20
+ 01 03 04 12 34 ab cd 00 20 01 03 04 12 34 ab cd
+ 00 20 01 03 04 12 34 ab cd 00 20 01 03 04 12 34
+ ab cd 00 20 01 03 04 12 34 ab cd 00 20 01 03 04
+ 12 34 ab cd 00 20 01 03 04 12 34 ab cd 00 20 01
+ 03 04 12 34 ab cd 00 20 01 03 04 12 34 ab cd 00
+ 20 01 03 04 12 34 ab cd 00 20 01 03 04 12 34 ab
+ cd 00 20 01 03 04 12 34 ab cd 00 20 01 03 04 12
+ 34 ab cd 00 20 01 03 04 12 34 ab cd 00 20 01 03
+ 04 12 34 ab cd 00 20 01 03 04 12 34 ab cd 00 20
+ 01 03 04 12 34 ab cd 00 20

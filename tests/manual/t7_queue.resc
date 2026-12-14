@@ -1,0 +1,29 @@
+#T7 - Uzenetsor. try_* visszateresek, blokkolas ures/teli soron, FIFO sorrend.
+#Elvaras: -1 0 0 -1 0 (11) 0 (22) -1 ; 5 ms-nal A BLOCKED(1), B BLOCKED(1), sent_b = 4; 245 ms-nal 20/20 es 8/8, rendhiba 0.
+mach create "t7"
+machine LoadPlatformDescription @renode/stm32f756.repl
+sysbus LoadELF @build/queue/rtos_sim.elf
+emulation RunFor "0.0003"
+echo "recv(ures), send, send, send(tele), recv, ertek, recv, ertek, recv(ures):"
+sysbus ReadDoubleWord $ret_recv_empty
+sysbus ReadDoubleWord $ret_send1
+sysbus ReadDoubleWord $ret_send2
+sysbus ReadDoubleWord $ret_send_full
+sysbus ReadDoubleWord $ret_recv1
+sysbus ReadDoubleWord $val_recv1
+sysbus ReadDoubleWord $ret_recv2
+sysbus ReadDoubleWord $val_recv2
+sysbus ReadDoubleWord $ret_recv3
+emulation RunFor "0.0047"
+echo "5 ms: A fogado allapot (1), rx_a_count (0), B termelo allapot (1), sent_b (4):"
+sysbus ReadDoubleWord $tcb0_status
+sysbus ReadDoubleWord $rx_a_count
+sysbus ReadDoubleWord $tcb2_status
+sysbus ReadDoubleWord $sent_b
+emulation RunFor "0.24"
+echo "245 ms: rx_a_count (20), rx_a_err (0), sent_b (8), rx_b_count (8), rx_b_err (0):"
+sysbus ReadDoubleWord $rx_a_count
+sysbus ReadDoubleWord $rx_a_err
+sysbus ReadDoubleWord $sent_b
+sysbus ReadDoubleWord $rx_b_count
+sysbus ReadDoubleWord $rx_b_err

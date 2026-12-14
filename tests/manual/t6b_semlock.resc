@@ -1,0 +1,15 @@
+#T6b - Ugyanaz a forgatokonyv binaris szemaforral (nincs oroklodes): a kontrollkiserlet.
+#Elvaras: m_count tovabb no, h_got = 0, H (task 2) BLOCKED (status = 1) marad - korlatlan prioritasinverzio.
+mach create "t6b"
+machine LoadPlatformDescription @renode/stm32f756.repl
+sysbus LoadELF @build/mutex_nopi/rtos_sim.elf
+emulation RunFor "0.1"
+echo "m_count 100 ms-nal:"
+sysbus ReadDoubleWord $m_count
+emulation RunFor "0.1"
+echo "m_count 200 ms-nal (nagyobb kell), h_got (0), l_done (0):"
+sysbus ReadDoubleWord $m_count
+sysbus ReadDoubleWord $h_got
+sysbus ReadDoubleWord $l_done
+echo "H task allapota (1 = BLOCKED):"
+sysbus ReadDoubleWord $tcb2_status

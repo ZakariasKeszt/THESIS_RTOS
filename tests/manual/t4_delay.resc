@@ -1,0 +1,28 @@
+#T4 - task_delay pontossaga. Harom task hivja egyszerre ~0 ms-nal task_delay(1), (10), (100)-at.
+#A woke[i] szamlalo noveli magat, amikor a task felebred. Elvara: a felebredes az (n-1, n] ms tartomanyba esik.
+mach create "t4"
+machine LoadPlatformDescription @renode/stm32f756.repl
+sysbus LoadELF @build/delay/rtos_sim.elf
+emulation RunFor "0.0001"
+echo "0,1 ms: called[0..2] (mind 1 kell):"
+sysbus ReadDoubleWord $called
+sysbus ReadDoubleWord $called_1
+sysbus ReadDoubleWord $called_2
+emulation RunFor "0.0008"
+echo "0,9 ms: woke[0] (0 kell: task_delay(1) meg nem telt le):"
+sysbus ReadDoubleWord $woke
+emulation RunFor "0.0002"
+echo "1,1 ms: woke[0] (1 kell):"
+sysbus ReadDoubleWord $woke
+emulation RunFor "0.0088"
+echo "9,9 ms: woke[1] (0 kell: task_delay(10) meg nem telt le):"
+sysbus ReadDoubleWord $woke_1
+emulation RunFor "0.0002"
+echo "10,1 ms: woke[1] (1 kell):"
+sysbus ReadDoubleWord $woke_1
+emulation RunFor "0.0898"
+echo "99,9 ms: woke[2] (0 kell: task_delay(100) meg nem telt le):"
+sysbus ReadDoubleWord $woke_2
+emulation RunFor "0.0002"
+echo "100,1 ms: woke[2] (1 kell):"
+sysbus ReadDoubleWord $woke_2

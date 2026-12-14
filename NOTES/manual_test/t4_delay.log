@@ -1,0 +1,45 @@
+##### t4_delay  (2026-12-06 20:32)  firmware: build/delay/rtos_sim.elf
+##### Renode parancsok: include syms; include tests/manual/t4_delay.resc
+20:32:56.1950 [INFO] Loaded monitor commands from: C:\Program Files\Renode\scripts/monitor.py
+Renode, version 1.16.1 (d66b0c2a-202602161036)
+
+(monitor) include @NOTES/manual_test/_syms_t4_delay.resc;  include @tests/manual/t4_delay.resc;  quit
+20:32:56.2169 [INFO] Including script(s): C:\stm32f7_rtos\NOTES\manual_test\_syms_t4_delay.resc
+20:32:56.2288 [INFO] System bus created.
+20:32:56.7387 [INFO] sysbus: Loading block of 1552 bytes length at 0x8000000.
+20:32:56.7454 [INFO] sysbus: Loading block of 4 bytes length at 0x8000610.
+20:32:56.7455 [INFO] sysbus: Loading block of 3456 bytes length at 0x8000614.
+20:32:56.8168 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+20:32:56.8246 [INFO] cpu: Setting initial values: PC = 0x80005C5, SP = 0x20050000.
+20:32:56.8259 [INFO] t4: Machine started.
+20:32:56.8538 [INFO] t4: Machine paused.
+0,1 ms: called[0..2] (mind 1 kell):
+0x00000001
+0x00000001
+0x00000001
+20:32:56.9043 [INFO] t4: Machine resumed.
+20:32:56.9049 [INFO] t4: Machine paused.
+0,9 ms: woke[0] (0 kell: task_delay(1) meg nem telt le):
+0x00000000
+20:32:56.9057 [INFO] t4: Machine resumed.
+20:32:56.9066 [INFO] t4: Machine paused.
+1,1 ms: woke[0] (1 kell):
+0x00000001
+20:32:56.9071 [INFO] t4: Machine resumed.
+20:32:56.9087 [INFO] t4: Machine paused.
+9,9 ms: woke[1] (0 kell: task_delay(10) meg nem telt le):
+0x00000000
+20:32:56.9092 [INFO] t4: Machine resumed.
+20:32:56.9094 [INFO] t4: Machine paused.
+10,1 ms: woke[1] (1 kell):
+0x00000001
+20:32:56.9098 [INFO] t4: Machine resumed.
+20:32:56.9795 [INFO] t4: Machine paused.
+99,9 ms: woke[2] (0 kell: task_delay(100) meg nem telt le):
+0x00000000
+20:32:56.9803 [INFO] t4: Machine resumed.
+20:32:56.9806 [INFO] t4: Machine paused.
+100,1 ms: woke[2] (1 kell):
+0x00000001
+Renode is quitting
+20:32:56.9939 [INFO] t4: Disposed.

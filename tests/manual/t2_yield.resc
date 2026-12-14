@@ -1,0 +1,12 @@
+#T2 - task_delay(0) = lemondas a CPU-rol. 3 task, 0,5 s.
+#Elvaras: y_same = 0 (egyik task sem fut ketszer egymas utan), a szamlalok kozel egyformak.
+mach create "t2"
+machine LoadPlatformDescription @renode/stm32f756.repl
+sysbus LoadELF @build/yield/rtos_sim.elf
+emulation RunFor "0.5"
+echo "y_count[0..2]:"
+sysbus ReadDoubleWord $y_count
+sysbus ReadDoubleWord $y_count_1
+sysbus ReadDoubleWord $y_count_2
+echo "y_same (egymas utani futasok szama, 0 kell):"
+sysbus ReadDoubleWord $y_same

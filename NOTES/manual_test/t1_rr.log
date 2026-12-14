@@ -1,0 +1,24 @@
+##### t1_rr  (2026-12-07 11:30)  firmware: build/rr/rtos_sim.elf
+##### Renode parancsok: include syms; include tests/manual/t1_rr.resc
+11:30:17.8412 [INFO] Loaded monitor commands from: C:\Program Files\Renode\scripts/monitor.py
+Renode, version 1.16.1 (d66b0c2a-202602161036)
+
+(monitor) include @NOTES/manual_test/_syms_t1_rr.resc;  include @tests/manual/t1_rr.resc;  quit
+11:30:17.8745 [INFO] Including script(s): C:\stm32f7_rtos\NOTES\manual_test\_syms_t1_rr.resc
+11:30:17.8915 [INFO] System bus created.
+11:30:18.4160 [INFO] sysbus: Loading block of 1420 bytes length at 0x8000000.
+11:30:18.4230 [INFO] sysbus: Loading block of 4 bytes length at 0x800058C.
+11:30:18.4231 [INFO] sysbus: Loading block of 3448 bytes length at 0x8000590.
+--- T1 start: 1 s futas ---
+11:30:18.5370 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+11:30:18.5441 [INFO] cpu: Setting initial values: PC = 0x8000541, SP = 0x20050000.
+11:30:18.5460 [INFO] t1: Machine started.
+11:30:19.5477 [INFO] t1: Machine paused.
+rr_count[0]:
+0x00548177
+rr_count[1]:
+0x0054855E
+rr_count[2]:
+0x0054BF9F
+Renode is quitting
+11:30:19.5719 [INFO] t1: Disposed.
